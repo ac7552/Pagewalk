@@ -1,0 +1,5 @@
+[
+  {"id":"lostworld","title":"The Lost World","author":"Arthur Conan Doyle","year":1912,"blurb":"An expedition climbs to a plateau in the Amazon where dinosaurs still live.","profile":{"dinosaurs":"yes","magic":"no","talking":"no","era":"victorian","land":"jungle"}},
+  {"id":"phantastes","title":"Phantastes","author":"George MacDonald","year":1858,"blurb":"A young man wakes to find his bedroom turning into a forest, and walks into Fairy Land.","profile":{"dinosaurs":"no","magic":"yes","talking":"no","era":"old","land":"green"}},
+  {"id":"willows","title":"The Wind in the Willows","author":"Kenneth Grahame","year":1908,"blurb":"Mole, Rat, Badger and Toad on the river bank, in the Wild Wood and on the open road.","profile":{"dinosaurs":"no","magic":"no","talking":"yes","era":"victorian","land":"green"}}
+]

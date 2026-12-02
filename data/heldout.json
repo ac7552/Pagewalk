@@ -1,0 +1,20 @@
+{
+  "about": "Held-out passages: picked by a fixed random draw (tools/pick-heldout.mjs), labeled by hand from the text before the reader was run on them, and never used for tuning. This is the honest number. Same rules as labeled.json: setting/time/weather list every answer a careful reader would accept and are left out when the text doesn't say; present: things a picture must show; absent: things mentioned that are not there.",
+  "passages": [
+    { "book": "lostworld", "at": [11, 9], "setting": ["lake", "riverbank"], "time": ["night"], "present": ["lake", "reeds", "rock", "path"], "absent": [], "note": "one in the morning, on the borders of the central lake" },
+    { "book": "lostworld", "at": [8, 147], "setting": ["cliff", "camp"], "time": ["dawn", "day"], "present": ["rope"], "absent": ["bridge"], "note": "the bridge is only wished for" },
+    { "book": "lostworld", "at": [12, 21], "setting": ["forest", "jungle"], "present": ["man"], "absent": ["bones", "ape-man"], "note": "Lord John's story is all speech" },
+    { "book": "lostworld", "at": [10, 61], "setting": ["forest", "jungle", "clearing"], "time": ["evening", "day"], "present": ["tree", "vine", "man"], "absent": ["ladder"], "note": "branches like the rungs of a ladder" },
+    { "book": "lostworld", "at": [0, 6], "setting": ["room"], "time": ["evening", "night"], "present": ["woman", "curtain"], "absent": [], "note": "Gladys against the red curtain" },
+    { "book": "phantastes", "at": [10, 4], "setting": ["riverbank", "garden", "meadow"], "time": ["day"], "present": ["river", "insect", "bird"], "absent": ["dragon", "fairy"], "note": "a dragon-fly, and a Queen only thought of" },
+    { "book": "phantastes", "at": [20, 14], "present": ["castle", "cart", "knight", "woman"], "absent": [], "note": "waggons for the bodies, prisoners released" },
+    { "book": "phantastes", "at": [17, 2], "setting": ["cave", "burrow"], "present": [], "absent": ["goblin", "woman", "hall"], "note": "the goblin Selfishness; the white lady only remembered" },
+    { "book": "phantastes", "at": [16, 4], "setting": ["cave"], "present": ["goblin"], "absent": ["snake", "child"], "note": "like a school of boys; like a pyramid of snakes" },
+    { "book": "phantastes", "at": [8, 2], "setting": ["forest", "clearing", "meadow"], "time": ["day"], "present": ["flowers", "grass"], "absent": ["palace"], "note": "the palace is still ahead" },
+    { "book": "willows", "at": [2, 8], "setting": ["room", "burrow", "riverbank"], "present": ["rat"], "absent": [], "note": "the Rat's winter" },
+    { "book": "willows", "at": [3, 18], "setting": ["room", "burrow", "hall"], "present": ["badger", "rat", "mole"], "absent": [], "note": "talking at Badger's" },
+    { "book": "willows", "at": [5, 0], "setting": ["room", "burrow"], "time": ["day", "dawn"], "weather": ["clear"], "present": ["mole", "rat", "door"], "absent": ["boat"], "note": "breakfast in the parlour; the boats are elsewhere" },
+    { "book": "willows", "at": [10, 2], "setting": ["room", "hall", "burrow", "riverbank"], "present": ["rat", "toad"], "absent": ["woman"], "note": "the washerwoman is only said aloud" },
+    { "book": "willows", "at": [7, 1], "setting": ["room", "hall", "cave"], "present": ["toad", "woman", "man"], "absent": ["table"], "note": "the parlour table is somewhere else" }
+  ]
+}

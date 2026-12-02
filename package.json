@@ -1,0 +1,19 @@
+{
+  "name": "pagewalk",
+  "version": "0.1.0",
+  "description": "Read a book, click a paragraph, and step into the scene it describes. Runs entirely in the browser.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "serve": "node tools/serve.mjs 8080",
+    "test": "node --test test/*.test.mjs",
+    "eval": "node tools/eval.mjs",
+    "eval:heldout": "node tools/eval.mjs --heldout",
+    "check:browser": "node tools/check-browser.mjs",
+    "import": "node tools/import-book.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

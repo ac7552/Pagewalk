@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pagewalk</title>
+  <meta name="description" content="Read a book, click a paragraph, and step into the scene it describes.">
+  <link rel="icon" href="web/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="web/app.css">
+  <link rel="stylesheet" href="web/walk.css">
+  <script type="module" src="web/app.js"></script>
+</head>
+<body>
+  <!-- the library -->
+  <main id="library" class="view" hidden>
+    <header class="masthead">
+      <h1>Pagewalk</h1>
+      <p>Read a book. Click a paragraph. Step into it.</p>
+    </header>
+    <section class="shelf" aria-label="Books">
+      <ul id="books"></ul>
+    </section>
+    <section class="own" aria-label="Your own text">
+      <h2>Bring your own</h2>
+      <p>Paste a passage or open a plain-text book (a Project Gutenberg <code>.txt</code> works). It stays in this browser.</p>
+      <button id="add-own" class="btn primary">Add text</button>
+    </section>
+    <footer class="small">Everything runs in your browser: no account, no AI, and nothing you add leaves this browser. The books are public domain.</footer>
+  </main>
+
+  <!-- the reader -->
+  <main id="reader" class="view" hidden>
+    <header class="bar">
+      <a class="btn quiet" href="#/" id="to-library">← Library</a>
+      <div class="where">
+        <span id="book-title"></span>
+        <select id="chapter-pick" aria-label="Chapter"></select>
+      </div>
+      <button class="btn" id="reader-answers">Answers</button>
+    </header>
+    <article id="text" class="text" aria-live="polite"></article>
+    <nav class="chapter-nav">
+      <button class="btn" id="prev-chapter">← Previous chapter</button>
+      <button class="btn" id="next-chapter">Next chapter →</button>
+    </nav>
+  </main>
+
+  <!-- stepping in -->
+  <div id="walk" hidden>
+    <canvas id="stage" aria-label="The scene from the paragraph"></canvas>
+    <div id="page" class="page" aria-hidden="true" hidden><div class="page-text"></div></div>
+
+    <header id="top" hidden>
+      <button id="back" class="btn" title="Back to the page (Esc)">← Back</button>
+      <div id="chips" class="chips"></div>
+      <div class="right">
+        <button id="prev" class="btn icon" title="Previous paragraph ([)" aria-label="Previous paragraph">‹</button>
+        <button id="next" class="btn icon" title="Next paragraph (])" aria-label="Next paragraph">›</button>
+        <button id="answers-btn" class="btn" title="Change your answers (Q)">Answers</button>
+        <button id="things-btn" class="btn" title="What's here (L)" aria-pressed="true">What's here</button>
+        <button id="text-btn" class="btn" title="Show the paragraph (T)" aria-pressed="true">Text</button>
+      </div>
+    </header>
+
+    <aside id="things" class="panel" hidden>
+      <h2>What's here</h2>
+      <ul id="thing-list"></ul>
+      <details id="left-out">
+        <summary>Left out <span class="count"></span></summary>
+        <ul id="dropped-list"></ul>
+      </details>
+    </aside>
+
+    <section id="passage" class="panel" hidden>
+      <p id="passage-text"></p>
+      <p class="key"><span class="k kept">in the scene</span> <span class="k place">set the place</span> <span class="k dropped">left out</span> <span class="hint">Drag to look · WASD to walk · scroll to zoom · Esc to leave</span></p>
+    </section>
+
+    <div id="tip" class="tip" hidden></div>
+    <div id="stats" class="stats" hidden></div>
+    <div id="error" class="error" hidden></div>
+
+  </div>
+
+  <!-- the opening questions -->
+  <dialog id="questions">
+    <form method="dialog">
+      <h2>Before you step in</h2>
+      <p class="sub">A few answers about <span class="book-title">this book</span>. They decide what an ordinary word turns into.</p>
+      <div class="qs"></div>
+      <menu>
+        <button value="cancel" class="btn quiet">Cancel</button>
+        <button value="ok" class="btn primary">Step in</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <!-- adding your own text -->
+  <dialog id="own-dialog">
+    <form method="dialog" id="own-form">
+      <h2>Bring your own</h2>
+      <label class="field">Title <input name="title" required maxlength="120" placeholder="What's it called?"></label>
+      <label class="field">Author <input name="author" maxlength="120" placeholder="Optional"></label>
+      <label class="field">Text <textarea name="text" rows="9" placeholder="Paste a passage, a chapter or a whole book. Leave a blank line between paragraphs."></textarea></label>
+      <label class="field file">…or open a <code>.txt</code> file <input type="file" name="file" accept=".txt,text/plain"></label>
+      <p class="own-note" id="own-note"></p>
+      <menu>
+        <button value="cancel" class="btn quiet" formnovalidate>Cancel</button>
+        <button value="ok" class="btn primary">Add to library</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <noscript><p class="noscript">Pagewalk needs JavaScript.</p></noscript>
+</body>
+</html>
